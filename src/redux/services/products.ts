@@ -1,10 +1,8 @@
+import { ecommerceApi } from "./api";
 
 
-import { createApi ,fetchBaseQuery} from "@reduxjs/toolkit/query/react";
+export const productApi = ecommerceApi.injectEndpoints({
 
-export const ecommerceApi = createApi({
-  reducerPath: 'ecommerceApi',
-  baseQuery: fetchBaseQuery({baseUrl: 'https://dummyjson.com'}),
   endpoints: (builder) => ({
     // get,post,put,delete
     // get all products 
@@ -27,10 +25,6 @@ export const ecommerceApi = createApi({
       query: ({title}) => ({
         url: `/products/add`,
         method: 'POST',
-        // headers: {
-        //   'Content-Type': 'application/json',
-        //   // 'Authorization': `bearer token`
-        // },
         body: title
       })
     }),
@@ -39,10 +33,6 @@ export const ecommerceApi = createApi({
       query: ({id, title}) => ({
         url: `/products/${id}`,
         method: 'PUT',
-        // headers: {
-        //   'Content-Type': 'application/json',
-        //   // 'Authorization': `bearer token`
-        // },
         body: title
       })
     }),
@@ -51,10 +41,6 @@ export const ecommerceApi = createApi({
       query: ({id}) => ({
         url: `/products/${id}`,
         method: 'DELETE',
-        // headers: {
-        //   'Content-Type': 'application/json',
-        //   // 'Authorization': `bearer token`
-        // }
       })
     })
 
@@ -67,4 +53,4 @@ export const {
   useAddNewProductMutation,
   useUpdateExisitingProductByIdMutation,
   useDeleteExisitingProductByIdMutation
-}= ecommerceApi;
+}= productApi;

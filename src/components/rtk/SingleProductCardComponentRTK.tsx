@@ -1,14 +1,14 @@
 'use client'
 
-import { useGetSingleProductByIdQuery } from "@/redux/services/ecommerce"
+import { useGetSingleProductByIdQuery } from "@/redux/services/products"
 
-type ProductIdType ={
+type ProductIdType = {
   id: number;
 }
 
-export default function SingleProductCardComponentRTK({id}: ProductIdType) {
+export default function SingleProductCardComponentRTK({ id }: ProductIdType) {
 
-  const {data, isLoading, isError} = useGetSingleProductByIdQuery(id);
+  const { data, isLoading, isError } = useGetSingleProductByIdQuery(id);
 
   return (
     <div>

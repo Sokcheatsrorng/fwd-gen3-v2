@@ -2,7 +2,7 @@
 "use client"
 
 import { CartInfer } from "@/lib/cart/cart-type";
-import { useAddNewProductMutation, useDeleteExisitingProductByIdMutation, useGetAllProductsQuery, useUpdateExisitingProductByIdMutation } from "@/redux/services/ecommerce"
+import { useAddNewProductMutation, useDeleteExisitingProductByIdMutation, useGetAllProductsQuery, useUpdateExisitingProductByIdMutation } from "@/redux/services/products"
 
 
 // import { useAppSelector } from "@/redux/hooks"
@@ -12,51 +12,51 @@ export default function ProductCartListComponentRTK() {
   // const cart = useAppSelector(state => state.cart);
   // call the generatehook from rtk query
   // data, isloading, error 
-  const {data, isLoading, isError} = useGetAllProductsQuery({
-   limit:5,
-   skip:1
+  const { data, isLoading, isError } = useGetAllProductsQuery({
+    limit: 5,
+    skip: 1
   });
- 
+
   // if(isLoading) return <h1>Loading...</h1>
   // if(isError && !data) return <h1>Error....</h1>
 
   // console.log(`===> data: `, data?.products)
 
   // Add New product 
-  const [addNewProductRequest, {data:newProduct}] = useAddNewProductMutation();
+  const [addNewProductRequest, { data: newProduct }] = useAddNewProductMutation();
 
-  const handleAddNewProductRTK = () => 
+  const handleAddNewProductRTK = () =>
     addNewProductRequest(
-      {title:'New Iphone Release' });
+      { title: 'New Iphone Release' });
 
   // update Exisiting Product By Id
-  const [updateExisitingProductRequest, {data:updatedProduct}] = useUpdateExisitingProductByIdMutation();
+  const [updateExisitingProductRequest, { data: updatedProduct }] = useUpdateExisitingProductByIdMutation();
 
-  const handleUpdateExisitingProductRTK = () => 
+  const handleUpdateExisitingProductRTK = () =>
     updateExisitingProductRequest({
       id: 1,
       title: 'Release Iphone Updated'
     });
 
 
-     // delete Exisiting Product By Id
-  const [deleteExisitingProductRequest, {data:deletedProduct}] = useDeleteExisitingProductByIdMutation();
+  // delete Exisiting Product By Id
+  const [deleteExisitingProductRequest, { data: deletedProduct }] = useDeleteExisitingProductByIdMutation();
 
-  const handleDeleteExisitingProductRTK = () => 
+  const handleDeleteExisitingProductRTK = () =>
     deleteExisitingProductRequest({
       id: 1
     });
   return (
-   
-    <section 
-    className="container grid grid-cols-2 mx-auto gap-8 items-center">
+
+    <section
+      className="container grid grid-cols-2 mx-auto gap-8 items-center">
 
       {/* get all products */}
       <div>
 
         {/* item */}
         {
-          data?.products.map(({images,title,quantity,price}:CartInfer) => (
+          data?.products.map(({ images, title, quantity, price }: CartInfer) => (
             <div className="flex gap-2 mb-6 items-center">
               <img width={120} height={100} src={images} alt="" />
               <div>
@@ -65,7 +65,7 @@ export default function ProductCartListComponentRTK() {
                 </h3>
                 <p>
                   <span className="relative justify-start text-[#7f7f7f] text-sm font-normal  leading-[21px]">
-                    {quantity} x  
+                    {quantity} x
                   </span>
                   <span className="relative justify-start text-[#191919] text-sm font-semibold  leading-[16.80px]">
                     {" "}
@@ -117,19 +117,19 @@ export default function ProductCartListComponentRTK() {
 
         {/* add New Product Button */}
         <button className="border bg-blue-500 text-2xl p-5 text-white"
-        onClick={
-          handleAddNewProductRTK
-        }
+          onClick={
+            handleAddNewProductRTK
+          }
         >Add Product</button>
 
         {/* update exisiting product  */}
         <button className="border bg-yellow-500 text-2xl p-5 text-white"
-        onClick={handleUpdateExisitingProductRTK}
+          onClick={handleUpdateExisitingProductRTK}
         >UpdateProduct</button>
 
         {/* delete exisiting product  */}
         <button className="border bg-red-500 text-2xl p-5 text-white"
-        onClick={handleDeleteExisitingProductRTK}
+          onClick={handleDeleteExisitingProductRTK}
         >Delete Product</button>
 
       </section>

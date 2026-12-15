@@ -1,29 +1,27 @@
+import { configureStore } from "@reduxjs/toolkit";
+import counterSlice from "./features/counter/counterSlice";
+import cartSlice from "./features/cart/cartSlice";
+import authSlice from './features/auth/authSlice'
+import { ecommerceApi } from "./services/api";
 
-import { configureStore } from '@reduxjs/toolkit'
-import  counterSlice  from './features/counter/counterSlice'
-import  cartSlice  from './features/cart/cartSlice'
-import { ecommerceApi } from './services/ecommerce'
 
 export const makeStore = () => {
   return configureStore({
     reducer: {
-       // add ecommerceAPI
+      // add ecommerceAPI
       [ecommerceApi.reducerPath]: ecommerceApi.reducer,
       counter: counterSlice,
-      cart: cartSlice
+      cart: cartSlice,
+      auth: authSlice
     },
     // middleware
     middleware: (getDefaultMiddleware) =>
-    getDefaultMiddleware().concat(ecommerceApi.middleware),
-  })
-}
-
+      getDefaultMiddleware().concat(ecommerceApi.middleware),
+  });
+};
 
 // Infer the type of makeStore
-export type AppStore = ReturnType<typeof makeStore>
+export type AppStore = ReturnType<typeof makeStore>;
 // Infer the `RootState` and `AppDispatch` types from the store itself
-export type RootState = ReturnType<AppStore['getState']>
-export type AppDispatch = AppStore['dispatch']
-
-
-
+export type RootState = ReturnType<AppStore["getState"]>;
+export type AppDispatch = AppStore["dispatch"];
