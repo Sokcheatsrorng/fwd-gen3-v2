@@ -9,7 +9,7 @@ export default function ProductCartListComponent() {
   const cart = useAppSelector(state => state.cart);
 
   return (
-    <section className=" w-[650px] h-[700px] relative bg-blue-400 dark:bg-[#0A2025] ">
+    <section className=" w-[650px] h-[700px] relative  dark:bg-[#0A2025] ">
       <div className="bg-white flex flex-col h-full absolute right-0 p-10 w-[450px]">
 
         <div className="flex items-center mb-3 justify-between ">
@@ -43,9 +43,9 @@ export default function ProductCartListComponent() {
 
         {/* item */}
         {
-          cart.items.map(({image,title,quantity,price}) => (
+          cart.items.map(({thumbnail,title,quantity,price}) => (
             <div className="flex gap-2 mb-6 items-center">
-              <img width={120} height={100} src={image} alt="" />
+              <img width={120} height={100} src={thumbnail} alt="" />
               <div>
                 <h3 className="w-[216px]   text-[#9e8c8c] text-sm font-normal  leading-[21px]">
                   {title}

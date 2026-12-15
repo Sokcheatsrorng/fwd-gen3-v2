@@ -12,13 +12,13 @@ export default function ProductCartComponent() {
     <section className="container mx-auto p-4 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
       {
         mockCartItems.map((item) => {
-          const {title, image, category, price} = item;
+          const {title, thumbnail, category, price} = item;
           return (
             <article className="max-w-sm w-full bg-white rounded-lg shadow-lg overflow-hidden dark:bg-gray-700">
               <div>
                 <img
                   className="object-cover h-64 w-full"
-                  src={image}
+                  src={thumbnail}
                   alt="Converse sneakers"
                 />
               </div>
@@ -54,7 +54,7 @@ export default function ProductCartComponent() {
 
 
                 <button className="w-full flex justify-between items-center font-bold cursor-pointer hover:underline text-gray-800 dark:text-gray-50"
-                onClick={()=> dispatch(addToCart(item))}
+                // onClick={()=> dispatch(addToCart(item))}
                 >
 
                   <span className="text-base">Add to Cart</span>
